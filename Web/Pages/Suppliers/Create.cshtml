@@ -1,0 +1,345 @@
+@page
+@model Web.Pages.Suppliers.CreateModel
+@{
+    ViewData["Title"] = "Add New Supplier";
+}
+
+<!-- Enhanced Page Header -->
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="fas fa-industry text-primary"></i> Add New Supplier</h1>
+            <p class="mb-0">Create a new supplier profile for your pharmacy network</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/Suppliers" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Suppliers
+            </a>
+            <button type="button" class="btn btn-outline-info" onclick="clearForm()">
+                <i class="fas fa-eraser"></i> Clear Form
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Form Progress Indicator -->
+<div class="dashboard-card mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h6 class="mb-2 text-muted">Form Progress</h6>
+            <div class="progress" style="height: 8px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: 0%" id="formProgress"></div>
+            </div>
+        </div>
+        <div class="col-md-4 text-end">
+            <small class="text-muted">
+                <span id="completedFields">0</span> of <span id="totalFields">5</span> required fields completed
+            </small>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Form -->
+<form method="post" id="supplierForm" class="needs-validation" novalidate>
+    <!-- Basic Information Section -->
+    <div class="dashboard-card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="fas fa-info-circle text-primary me-2"></i>
+                Basic Information
+            </h5>
+            <small class="text-muted">Essential supplier details</small>
+        </div>
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Supplier.SupplierName" 
+                               class="form-control form-field" 
+                               id="supplierName"
+                               placeholder="Enter supplier company name"
+                               required />
+                        <label for="supplierName">
+                            <i class="fas fa-industry me-2"></i>Supplier Name *
+                        </label>
+                        <span asp-validation-for="Supplier.SupplierName" class="text-danger"></span>
+                        <div class="invalid-feedback">
+                            Please provide a valid supplier name.
+                        </div>
+                        <div class="valid-feedback">
+                            <i class="fas fa-check"></i> Looks good!
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Supplier.ContactPerson" 
+                               class="form-control form-field" 
+                               id="contactPerson"
+                               placeholder="Enter contact person name" />
+                        <label for="contactPerson">
+                            <i class="fas fa-user me-2"></i>Contact Person
+                        </label>
+                        <span asp-validation-for="Supplier.ContactPerson" class="text-danger"></span>
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>Primary contact at the supplier company
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Information Section -->
+    <div class="dashboard-card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="fas fa-phone text-success me-2"></i>
+                Contact Information
+            </h5>
+            <small class="text-muted">Communication details</small>
+        </div>
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Supplier.PhoneNumber" 
+                               class="form-control form-field" 
+                               id="phoneNumber"
+                               type="tel"
+                               placeholder="Enter phone number"
+                               pattern="[0-9+\-\s\(\)]+"
+                               required />
+                        <label for="phoneNumber">
+                            <i class="fas fa-phone me-2"></i>Phone Number *
+                        </label>
+                        <span asp-validation-for="Supplier.PhoneNumber" class="text-danger"></span>
+                        <div class="invalid-feedback">
+                            Please provide a valid phone number.
+                        </div>
+                        <div class="valid-feedback">
+                            <i class="fas fa-check"></i> Looks good!
+                        </div>
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>Include country code if international
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Supplier.Email" 
+                               class="form-control form-field" 
+                               id="email"
+                               type="email"
+                               placeholder="Enter email address"
+                               required />
+                        <label for="email">
+                            <i class="fas fa-envelope me-2"></i>Email Address *
+                        </label>
+                        <span asp-validation-for="Supplier.Email" class="text-danger"></span>
+                        <div class="invalid-feedback">
+                            Please provide a valid email address.
+                        </div>
+                        <div class="valid-feedback">
+                            <i class="fas fa-check"></i> Looks good!
+                        </div>
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>Primary email for communications
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Information Section -->
+    <div class="dashboard-card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="fas fa-map-marker-alt text-warning me-2"></i>
+                Location Information
+            </h5>
+            <small class="text-muted">Physical address and location details</small>
+        </div>
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="form-floating">
+                        <textarea asp-for="Supplier.Address" 
+                                  class="form-control form-field" 
+                                  id="address"
+                                  placeholder="Enter complete address"
+                                  style="height: 100px"
+                                  required></textarea>
+                        <label for="address">
+                            <i class="fas fa-map-marker-alt me-2"></i>Complete Address *
+                        </label>
+                        <span asp-validation-for="Supplier.Address" class="text-danger"></span>
+                        <div class="invalid-feedback">
+                            Please provide a complete address.
+                        </div>
+                        <div class="valid-feedback">
+                            <i class="fas fa-check"></i> Looks good!
+                        </div>
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>Include street address, city, state, and postal code
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="dashboard-card">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h6 class="mb-1">Ready to Save?</h6>
+                    <small class="text-muted">Review all information before submitting</small>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-outline-secondary" onclick="clearForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-success btn-lg" id="submitBtn">
+                            <i class="fas fa-save me-2"></i>Create Supplier
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Validation Summary -->
+    <div asp-validation-summary="All" class="alert alert-danger mt-3" style="display: none;" id="validationAlert">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <div>
+                <strong>Please correct the following errors:</strong>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Styles {
+    <style>
+        .form-field {
+            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+        }
+        
+        .form-field:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .form-field.is-valid {
+            border-color: #198754;
+            background-image: none;
+        }
+        
+        .form-field.is-invalid {
+            border-color: #dc3545;
+            background-image: none;
+        }
+        
+        .form-floating > label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: #0d6efd;
+            transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+        }
+        
+        .dashboard-card .card-header {
+            border-bottom: 1px solid rgba(0,0,0,0.125);
+            padding: 1rem 1.25rem;
+        }
+        
+        .btn-lg {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+        }
+        
+        .progress {
+            background-color: #e9ecef;
+            border-radius: 1rem;
+        }
+        
+        .progress-bar {
+            border-radius: 1rem;
+            transition: width 0.6s ease;
+        }
+        
+        .invalid-feedback {
+            display: block;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .valid-feedback {
+            display: block;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            color: #198754;
+        }
+        
+        .form-text {
+            color: #6c757d;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        @@keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .card-header h5 {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .card-header small {
+            color: #6c757d;
+            font-style: italic;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/js/supplier-form.js"></script>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>
+            setTimeout(() => {
+                alert('Success! @TempData["SuccessMessage"]');
+                window.location.href = '/Suppliers';
+            }, 500);
+        </script>
+    }
+
+    @if (ViewData.ModelState.Where(x => x.Key == "").Any())
+    {
+        <script>
+            setTimeout(() => {
+                alert('Error: Please check the form for validation errors.');
+            }, 500);
+        </script>
+    }
+}
+

@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11010.61
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Database", "Database\Database.csproj", "{0C82F56D-A421-46F0-9A61-9C27C5862B46}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Business", "Business\Business.csproj", "{6A5EC7D3-1180-4C55-96F7-357AB70BD40A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web", "Web\Web.csproj", "{792C6DCC-97A9-4AA2-A8C1-3D4B31DBC98A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Database Query BackUp", "Database Query BackUp", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		DatabaseMain.sql = DatabaseMain.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DB Backup", "DB Backup", "{DE304253-8C83-4436-8E75-E24CDC4EE161}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\..\..\..\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER02\MSSQL\Backup\PharmacyManagementSystem.bak = ..\..\..\..\..\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER02\MSSQL\Backup\PharmacyManagementSystem.bak
+		..\..\..\..\..\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER02\MSSQL\Backup\[Pharmacy Management System].bak = ..\..\..\..\..\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER02\MSSQL\Backup\[Pharmacy Management System].bak
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MVC - WEB", "MVC - WEB\MVC - WEB.csproj", "{A07DE18E-9E01-4DBB-86B5-710B97B6F40D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0C82F56D-A421-46F0-9A61-9C27C5862B46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C82F56D-A421-46F0-9A61-9C27C5862B46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C82F56D-A421-46F0-9A61-9C27C5862B46}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C82F56D-A421-46F0-9A61-9C27C5862B46}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6A5EC7D3-1180-4C55-96F7-357AB70BD40A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A5EC7D3-1180-4C55-96F7-357AB70BD40A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A5EC7D3-1180-4C55-96F7-357AB70BD40A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A5EC7D3-1180-4C55-96F7-357AB70BD40A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{792C6DCC-97A9-4AA2-A8C1-3D4B31DBC98A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{792C6DCC-97A9-4AA2-A8C1-3D4B31DBC98A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{792C6DCC-97A9-4AA2-A8C1-3D4B31DBC98A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{792C6DCC-97A9-4AA2-A8C1-3D4B31DBC98A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A07DE18E-9E01-4DBB-86B5-710B97B6F40D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A07DE18E-9E01-4DBB-86B5-710B97B6F40D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A07DE18E-9E01-4DBB-86B5-710B97B6F40D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A07DE18E-9E01-4DBB-86B5-710B97B6F40D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{792C6DCC-97A9-4AA2-A8C1-3D4B31DBC98A} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9B3D64D0-4185-4478-98C5-920479F50A10}
+	EndGlobalSection
+EndGlobal
